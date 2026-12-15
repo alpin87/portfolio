@@ -13,12 +13,15 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
+// 스택이 긴 카드가 옆 카드의 높이까지 늘리지 않게 앞의 것만 보여 준다. 전체는 상세에 있다.
+const CARD_STACK_LIMIT = 8;
+
 function ProjectCard({ project }: { project: Project }) {
   return (
     <Card className="h-full">
       <CardHeader>
         <CardDescription>
-          {project.category} · {project.period}
+          {project.category}&nbsp;· {project.period}
         </CardDescription>
         <CardTitle className="text-xl">{project.title}</CardTitle>
         {project.status && (
@@ -50,11 +53,16 @@ function ProjectCard({ project }: { project: Project }) {
         </ul>
 
         <div className="flex flex-wrap gap-1.5">
-          {project.techStack.map(tech => (
+          {project.techStack.slice(0, CARD_STACK_LIMIT).map(tech => (
             <Badge key={tech} variant="secondary" className="font-mono font-normal">
               {tech}
             </Badge>
           ))}
+          {project.techStack.length > CARD_STACK_LIMIT && (
+            <Badge variant="outline" className="text-muted-foreground font-mono font-normal">
+              +{project.techStack.length - CARD_STACK_LIMIT}
+            </Badge>
+          )}
         </div>
       </CardContent>
 
@@ -126,11 +134,19 @@ export default function Projects() {
         <h3 className="text-muted-foreground text-sm font-medium">그 외 실무 작업</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {portfolioData.workProjects.map(work => (
-            <Card key={work.name}>
+            <Card key={work.name} className="gap-4">
               <CardHeader>
-                <CardTitle className="text-base">{work.name}</CardTitle>
+                <CardTitle className="text-base leading-snug">{work.name}</CardTitle>
+                <p className="text-sm font-medium">{work.area}</p>
                 <CardDescription className="leading-relaxed">{work.description}</CardDescription>
               </CardHeader>
+              <CardFooter className="mt-auto flex-wrap gap-1.5">
+                {work.techStack.map(tech => (
+                  <Badge key={tech} variant="secondary" className="font-mono font-normal">
+                    {tech}
+                  </Badge>
+                ))}
+              </CardFooter>
             </Card>
           ))}
         </div>

@@ -35,7 +35,7 @@ function collect(): Metric[] {
         out.push({
           projectId: project.id,
           projectTitle: project.title,
-          label: row.label,
+          label: row.label.replace(/^└ /, ""),
           before: row.before,
           after: row.after,
           ...parsed,

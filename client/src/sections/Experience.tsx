@@ -64,7 +64,7 @@ export default function Experience() {
               <div key={cert.name}>
                 <h4 className="font-medium">{cert.name}</h4>
                 <p className="text-muted-foreground mt-1 font-mono text-xs">
-                  {cert.issuer} · {cert.date}
+                  {cert.issuer}&nbsp;· {cert.date}
                 </p>
               </div>
             ))}

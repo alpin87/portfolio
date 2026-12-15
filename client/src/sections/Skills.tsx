@@ -48,7 +48,7 @@ export default function Skills() {
     <div className="grid gap-4 @3xl/main:grid-cols-2">
       <SkillCard
         title="지금 쓰는 것"
-        description="현재 업무에서 매일 다루고 있는 스택입니다."
+        description="현재 업무에서 쓰고 있는 스택입니다."
         groups={portfolioData.skills.now}
       />
       <SkillCard

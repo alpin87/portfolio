@@ -41,7 +41,7 @@ export default function ProjectDetail() {
         <Card>
           <CardHeader>
             <CardDescription>
-              {project.category} · {project.period}
+              {project.category}&nbsp;· {project.period}
             </CardDescription>
             <CardTitle className="text-2xl">{project.title}</CardTitle>
             {project.status && (
@@ -198,8 +198,7 @@ export default function ProjectDetail() {
             <CardHeader>
               <CardTitle>개선사항 · 트러블슈팅</CardTitle>
               <CardDescription>
-                문제와 원인, 해결 순으로 정리했습니다. 전후 값은 실측한 값이며, 측정하지 못한
-                항목은 측정하지 못했다고 그대로 표시했습니다.
+                문제와 원인, 해결 순으로 정리했습니다.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
