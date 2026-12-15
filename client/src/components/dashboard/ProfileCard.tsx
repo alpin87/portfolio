@@ -44,7 +44,9 @@ export default function ProfileCard() {
                   {fact.label}
                 </dt>
                 <dd className="mt-2 font-medium">{fact.title}</dd>
-                <dd className="text-muted-foreground mt-1 text-sm">{fact.sub}</dd>
+                {fact.sub && (
+                  <dd className="text-muted-foreground mt-1 text-sm">{fact.sub}</dd>
+                )}
               </div>
             ))}
           </dl>

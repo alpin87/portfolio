@@ -5,6 +5,7 @@ import {
   liveProjectCount,
   measuredRowCount,
   nowSkillCount,
+  projectCount,
   reductionMetrics,
   skillCount,
   troubleshootingCount,
@@ -19,13 +20,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-const companyProjects = portfolioData.projects.filter(p =>
+const detailedCompanyProjects = portfolioData.projects.filter(p =>
   p.category.startsWith("회사")
 ).length;
+const companyProjects = detailedCompanyProjects + portfolioData.workProjects.length;
 const personalProjects = portfolioData.projects.filter(p =>
   p.category.startsWith("개인")
 ).length;
-const schoolProjects = portfolioData.projects.length - companyProjects - personalProjects;
+const schoolProjects = portfolioData.projects.length - detailedCompanyProjects - personalProjects;
 
 const topReduction = reductionMetrics[0];
 const nowStackHeads = portfolioData.skills.now.map(g => g.items[0]).slice(0, 3).join(" · ");
@@ -35,7 +37,7 @@ const CARDS = [
   {
     href: "/projects",
     label: "프로젝트",
-    value: String(portfolioData.projects.length),
+    value: String(projectCount),
     badge: { icon: Activity, text: `운영 중 ${liveProjectCount}` },
     line: "커머스 · 크롬 확장 · 토스 미니앱",
     lineIcon: Activity,
