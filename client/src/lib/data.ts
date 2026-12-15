@@ -853,7 +853,7 @@ export const portfolioData = keepDots({
           solution: "가장 중요한 판단은 상한 초과를 실패가 아니라 절단으로 바꾼 것입니다. 1,300개 중 24개만 들어오거나 아예 실패하는 것보다, 상한까지 가져오고 나머지를 잘라내는 편이 사용자에게 낫습니다. DNS는 호스트당 한 번만 조회하도록 캐시하고, 저장은 집합 기반 두 문장으로 바꾸고, 타임아웃은 프록시부터 함수까지 바깥이 항상 더 길도록 정렬했습니다.",
           results: [
             { label: "결과 URL 검증 (1,368 아이템)", before: "133초", after: "20초", delta: "-85.0%" },
-            { label: "저장 INSERT", before: "약 2,700문", after: "2문", delta: "-99.9%" },
+            { label: "저장 INSERT", before: "약 2,700문", after: "2문" },
             { label: "DNS 조회 (URL 2,736개 / 호스트 11개)", before: "2,736회", after: "11회", delta: "-99.6%" },
             { label: "대형 페이지 링크 수집", before: "105개 (8.1%)", after: "1,292개 전량", delta: "12.3배" }
           ]
