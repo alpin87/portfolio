@@ -32,12 +32,9 @@ export default function OpenSource() {
       {portfolioData.openSource.map(entry => (
         <Card key={entry.id} className="gap-4">
           <CardHeader>
-            <CardDescription className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="font-mono">{entry.repo}</span>
-              <span aria-hidden>·</span>
-              <span className="font-mono">{entry.ref}</span>
-              <span aria-hidden>·</span>
-              <span>{entry.date}</span>
+            <CardDescription className="leading-relaxed">
+              <span className="font-mono">{entry.repo}</span>&nbsp;·{" "}
+              <span className="font-mono">{entry.ref}</span>&nbsp;· {entry.date}
             </CardDescription>
             <CardTitle className="text-lg leading-snug">{entry.title}</CardTitle>
           </CardHeader>

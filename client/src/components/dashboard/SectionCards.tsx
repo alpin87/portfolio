@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Activity, Layers, TrendingDown, Wrench } from "lucide-react";
-import { portfolioData } from "@/lib/data";
+import { keepDots, portfolioData } from "@/lib/data";
 import {
   liveProjectCount,
   measuredRowCount,
@@ -50,16 +50,18 @@ const CARDS = [
     badge: { icon: Wrench, text: `측정값 ${measuredRowCount}` },
     line: "문제와 원인, 해결로 남긴 기록",
     lineIcon: Wrench,
-    sub: "다시 측정하지 못한 항목은 미검증으로 표시했습니다",
+    sub: "프로젝트 상세에서 볼 수 있습니다",
   },
   {
     href: topReduction ? `/projects/${topReduction.projectId}` : "/projects",
     label: "최대 감소폭",
     value: `-${topReduction?.value ?? 0}%`,
-    badge: { icon: TrendingDown, text: topReduction?.projectTitle ?? "없음" },
+    badge: { icon: TrendingDown, text: `측정 ${reductionMetrics.length}건` },
     line: topReduction ? `${topReduction.before} → ${topReduction.after}` : "측정값 없음",
     lineIcon: TrendingDown,
-    sub: topReduction?.label ?? "아직 측정한 항목이 없습니다",
+    sub: topReduction
+      ? `${topReduction.projectTitle}: ${topReduction.label}`
+      : "아직 측정한 항목이 없습니다",
   },
   {
     href: "/skills",
@@ -92,10 +94,10 @@ export default function SectionCards() {
           </CardHeader>
           <CardFooter className="flex-col items-start gap-1.5 text-sm">
             <div className="flex items-start gap-2 leading-snug font-medium">
-              <span>{card.line}</span>
+              <span>{keepDots(card.line)}</span>
               <card.lineIcon className="mt-0.5 size-4 shrink-0" />
             </div>
-            <div className="text-muted-foreground leading-snug">{card.sub}</div>
+            <div className="text-muted-foreground leading-snug">{keepDots(card.sub)}</div>
           </CardFooter>
         </Card>
         </Link>

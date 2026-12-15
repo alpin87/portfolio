@@ -66,7 +66,7 @@ export default function MetricsPanel() {
   // 감소율은 0–100%가 곧 눈금이고, 배수는 절대 기준이 없어 최댓값에 맞춰 상대 비교한다.
   const scale =
     view === "reduction" ? 100 : Math.max(...current.data.map(m => m.value), 1);
-  const sourceProjects = Array.from(new Set(current.data.map(m => m.projectTitle))).join(" · ");
+  const sourceProjects = Array.from(new Set(current.data.map(m => m.projectTitle))).join("\u00a0· ");
 
   return (
     <div className="px-4 lg:px-6">
@@ -115,8 +115,7 @@ export default function MetricsPanel() {
 
         <CardFooter>
           <p className="text-muted-foreground text-xs">
-            {sourceProjects}에서 실측한 값입니다. 측정하지 못한 항목을 포함한 전체 기록은 각
-            프로젝트 상세에 있습니다.
+            {sourceProjects}의 개선 기록입니다. 자세한 과정은 각 프로젝트 상세에 있습니다.
           </p>
         </CardFooter>
       </Card>

@@ -67,7 +67,7 @@ function ProjectRows({ rows }: { rows: Project[] }) {
             <TableHead className="hidden lg:table-cell">기간</TableHead>
             <TableHead>상태</TableHead>
             <TableHead className="hidden lg:table-cell text-right">스택</TableHead>
-            <TableHead className="text-right">보기</TableHead>
+            <TableHead className="hidden text-right sm:table-cell">보기</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -77,7 +77,7 @@ function ProjectRows({ rows }: { rows: Project[] }) {
               onClick={event => openProject(project, event)}
               className="hover:bg-accent/50 cursor-pointer"
             >
-              <TableCell>
+              <TableCell className="whitespace-normal">
                 {project.hasDetail ? (
                   <Link
                     href={`/projects/${project.id}`}
@@ -88,7 +88,7 @@ function ProjectRows({ rows }: { rows: Project[] }) {
                 ) : (
                   <span className="font-medium">{project.title}</span>
                 )}
-                <div className="text-muted-foreground line-clamp-1 text-xs">
+                <div className="text-muted-foreground text-xs">
                   {project.subtitle}
                 </div>
               </TableCell>
@@ -104,7 +104,7 @@ function ProjectRows({ rows }: { rows: Project[] }) {
               <TableCell className="text-muted-foreground hidden lg:table-cell text-right tabular-nums">
                 {project.techStack.length}
               </TableCell>
-              <TableCell className="text-right">
+              <TableCell className="hidden text-right sm:table-cell">
                 {project.hasDetail ? (
                   <Button variant="ghost" size="sm" asChild>
                     <Link href={`/projects/${project.id}`}>

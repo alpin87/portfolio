@@ -21,7 +21,7 @@ export default function OpenSourceDetail() {
   const { article } = entry;
 
   return (
-    <DashboardLayout title={entry.repo}>
+    <DashboardLayout title={entry.repo.split("/")[1]}>
       <div className="space-y-4 px-4 lg:px-6">
         <Button variant="ghost" size="sm" className="-ml-2" asChild>
           <Link href="/opensource">
@@ -31,13 +31,12 @@ export default function OpenSourceDetail() {
 
         <Card>
           <CardContent className="space-y-6">
-            <div className="text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-              <span className="font-mono">{entry.repo}</span>
-              <span aria-hidden>·</span>
-              <span className="font-mono">{entry.ref}</span>
-              <span aria-hidden>·</span>
-              <span>{entry.date}</span>
-              <Badge variant="outline" className="ml-1">
+            <div className="text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
+              <p>
+                <span className="font-mono">{entry.repo}</span>&nbsp;·{" "}
+                <span className="font-mono">{entry.ref}</span>&nbsp;· {entry.date}
+              </p>
+              <Badge variant="outline">
                 <Icon className={badgeColor} />
                 {entry.kind === "issue" ? "이슈" : "PR"} · {entry.state}
               </Badge>
