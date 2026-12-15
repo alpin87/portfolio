@@ -72,6 +72,8 @@ export const troubleshootingCount = portfolioData.projects.reduce(
   0
 );
 
+export const projectCount = portfolioData.projects.length + portfolioData.workProjects.length;
+
 export const liveProjectCount = portfolioData.projects.filter(
   p => p.status?.label === "운영 중"
 ).length;

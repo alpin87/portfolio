@@ -77,7 +77,7 @@ const openSource: OpenSourceEntry[] = [
         { label: "임베디드 안의 @InsertOnlyProperty", before: "무시됨 (update마다 덮어씀)", after: "update에서 제외" },
         { label: "upsert DO UPDATE 절", before: "삽입 전용 컬럼 포함", after: "제외" },
         { label: "커버 범위", before: "JDBC 리프만 반쪽 동작", after: "R2DBC 컨테이너·내부 표기 모두" },
-        { label: "반영", before: "2026.08.21 제보", after: "2026.09.10 머지 · 4.0.8 백포트" }
+        { label: "반영", before: "2026.08.21 제보", after: "2026.09.10 머지 · 4.0.8 릴리스(2026.10.23)" }
       ],
       url: "https://github.com/spring-projects/spring-data-relational/pull/2367"
     },
@@ -88,13 +88,13 @@ const openSource: OpenSourceEntry[] = [
       repo: "spring-projects/spring-batch",
       kind: "issue" as const,
       ref: "#5493",
-      state: "Fixed · 6.0.6",
+      state: "Fixed · 6.0.6 · 6.1.0",
       tone: "success" as const,
       date: "2026.08",
       role: "이슈 분석 · 재현 코드",
       title: "COMPLETED로 끝났는데 아이템이 사라졌습니다: Spring Batch scan 모드 이야기",
       description:
-        "쓰기 실패 후 재시도하는 scan 구간에서 ChunkListener가 문서와 다른 타입을 받고, 그 리스너가 예외를 던지면 읽은 아이템이 쓰이지도 스킵으로 집계되지도 않은 채 스텝이 COMPLETED로 끝났습니다. 재현 코드와 함께 제보해 6.0.6에 반영됐습니다.",
+        "쓰기 실패 후 재시도하는 scan 구간에서 ChunkListener가 문서와 다른 타입을 받고, 그 리스너가 예외를 던지면 읽은 아이템이 쓰이지도 스킵으로 집계되지도 않은 채 스텝이 COMPLETED로 끝났습니다. 재현 코드와 함께 제보했고, 수정은 6.0.6과 6.1.0에 릴리스됐습니다.",
       article: {
         lead: "Spring Batch로 배치를 돌리다 보면 쓰기 도중에 예외가 나는 순간이 옵니다. 이때 프레임워크는 청크 전체를 버리는 대신 scan 모드로 들어가 아이템을 하나씩 다시 처리합니다. 어느 아이템이 문제인지 골라내기 위해서죠. 그런데 이 scan 구간에서 프레임워크가 ChunkListener에게 넘겨주는 값이 문서에 적힌 것과 달랐습니다. 문서를 그대로 믿고 만든 리스너는 그 자리에서 예외를 던집니다. 진짜 문제는 그다음입니다. 스텝이 실패로 끝나는 게 아니라 COMPLETED로 끝나면서, 읽은 아이템이 쓰이지도 스킵으로 집계되지도 않은 채 사라집니다.",
         sections: [
@@ -167,7 +167,7 @@ const openSource: OpenSourceEntry[] = [
             heading: "그래서 어떻게 됐나",
             body: [
               "리드 메인테이너가 보고한 항목이 모두 유효하다고 확인했습니다. 동시 실행 scan 경로의 리스너 호출은 의도치 않게 들어간 것이고, CompositeChunkListener가 raw Chunk를 선언한 것이 애초에 입력/출력 청크 혼동을 컴파일되게 만든 원인이라는 점도 함께 짚어주었습니다. 수정은 본인이 직접 하기로 해서 제가 PR을 올리지는 않았습니다.",
-              "이슈는 2026년 8월 25일 6.0.6 마일스톤으로 닫혔습니다. 코드를 한 줄도 머지하지 않은 기여입니다. 다만 원인을 어디까지 좁혀서 넘기느냐가 제보의 값을 정한다는 걸 확인한 건이었습니다."
+              "이슈는 2026년 8월 25일에 닫혔고, 수정은 6.0.6(2026년 10월)과 6.1.0(2026년 11월)에 릴리스됐습니다. 코드를 한 줄도 머지하지 않은 기여입니다. 다만 원인을 어디까지 좁혀서 넘기느냐가 제보의 값을 정한다는 걸 확인한 건이었습니다."
             ]
           }
         ]
@@ -175,7 +175,7 @@ const openSource: OpenSourceEntry[] = [
       results: [
         { label: "제보한 계약 위반", after: "3건 전부 유효 확인" },
         { label: "함께 올린 재현 코드", after: "실패 테스트 2개 + 경계 확인 2개" },
-        { label: "반영", before: "미수정", after: "6.0.6 마일스톤" },
+        { label: "반영", before: "미수정", after: "6.0.6 · 6.1.0 릴리스" },
         {
           label: "수정 PR",
           after: "제가 작성하지 않았습니다",
@@ -185,12 +185,27 @@ const openSource: OpenSourceEntry[] = [
       url: "https://github.com/spring-projects/spring-batch/issues/5493"
     },
     {
+      id: "spring-ai-6787",
+      hasDetail: false,
+      repo: "spring-projects/spring-ai",
+      kind: "pr" as const,
+      ref: "#6787",
+      state: "리뷰 대기 중",
+      tone: "accent" as const,
+      date: "2026.08",
+      role: "이슈 제보 + 수정 PR",
+      title: "@McpResource의 title이 클라이언트에 전달되지 않던 문제 수정",
+      description:
+        "MCP 서버에서 @McpResource에 title을 지정해도 리소스를 만드는 provider 네 곳이 값을 읽지 않아 클라이언트에는 메서드 이름이 대신 보였습니다. 원인을 이슈 #6786으로 제보하고, 네 provider에 title을 전달하는 수정과 테스트를 PR로 올렸습니다.",
+      url: "https://github.com/spring-projects/spring-ai/pull/6787"
+    },
+    {
       id: "aws-cdk-38551",
       hasDetail: false,
       repo: "aws/aws-cdk",
       kind: "pr" as const,
       ref: "#38551",
-      state: "머지 대기 중",
+      state: "리뷰 대기 중",
       tone: "accent" as const,
       date: "2026.08",
       role: "PR",
@@ -265,9 +280,9 @@ export const portfolioData = {
   },
   hero: {
     facts: [
-      { label: "NOW", title: "앤유코퍼레이션 Backend Engineer", sub: "myblocks.kr 커머스 개발 중" },
+      { label: "NOW", title: "앤유코퍼레이션 Backend Engineer", sub: "" },
       { label: "SHIPPED", title: "동양미래대 숲 운영 중", sub: "iOS · Android 스토어 출시" },
-      { label: "OPEN SOURCE", title: "Spring · AWS CDK 기여", sub: "머지 2건 · Batch 6.0.6 반영 · CDK 머지 대기" }
+      { label: "OPEN SOURCE", title: "Spring · AWS CDK 기여", sub: "머지 2건 · 버그 제보 반영 1건 · 리뷰 대기 2건" }
     ]
   },
   openSource,
@@ -636,13 +651,13 @@ export const portfolioData = {
       status: { label: "운영 중", tone: "success" as const },
       summary: "링크인바이오 페이지 빌더 tempick의 Rails 백엔드와 어드민을 맡았습니다. 외부 페이지 이사오기와 쿠팡파트너스 수익 링크 변환을 만들었고, 원격 DB 왕복 때문에 느리던 화면을 실측으로 분해해 수정했습니다.",
       highlights: [
-        "2026년 7월부터 8월까지 커밋 261건을 남겼습니다(머지 커밋은 제외한 수치입니다).",
+        "2026년 7월부터 PR 345건(머지 310건)을 남겼습니다(배포 PR은 제외한 수치입니다).",
         "외부 페이지 이사오기를 스크래퍼 람다로 구축하고, 쿠팡파트너스 키를 페이지 단위 등록으로 바꿔 수익 링크 변환을 붙였습니다.",
         "템플릿 적용 응답을 3,570ms에서 2,266ms로 줄였습니다. 로컬에서 9%에 그쳤던 개선이 원격 DB에서는 75.6%였습니다.",
         "대형 임포트에서 발생하던 504 오류를 해소했습니다. 결과 URL 검증은 133초에서 20초로, 저장 INSERT는 약 2,700문에서 2문으로 줄었습니다.",
         "쿼터와 결제 권한을 락과 CAS로 직렬화해, 동시 요청이 겹쳐도 초과 발급이 0건이 되도록 했습니다."
       ],
-      description: "크리에이터가 프로필 페이지에 블록을 쌓아 공개하고, 쿠팡파트너스 수익 링크를 붙여 수익화하는 서비스입니다. Rails 8.1 애플리케이션 하나에 머천트 어드민과 플랫폼 슈퍼어드민, 공개 프로필 렌더링이 함께 들어 있습니다.\n\n2026년 7월부터 커밋 261건을 남겼습니다. 다른 서비스의 페이지를 그대로 옮겨 오는 이사오기, 쿠팡파트너스 수익 링크 변환, 디자인 전용 화면 분리, 결제 모달과 플랜, 인스타그램 DM 자동화까지 담당 범위가 넓었습니다.\n\n작업의 절반 이상은 성능이었습니다. 앱은 서울에 있고 Neon DB는 싱가포르에 있어서 쿼리 한 번에 왕복 75ms가 고정으로 붙는데, 이 값이 어드민 응답 시간의 바닥을 만들고 있었습니다. 리전 이전은 보류하고 왕복 횟수를 줄이는 쪽으로 대응했습니다.\n\n값을 먼저 측정하고, 구간을 나누어 비중이 큰 곳부터 수정한 뒤, 다시 측정하는 순서를 지켰습니다. 아래 수치는 전부 실측한 값이며, 측정하지 못한 항목은 측정하지 못했다고 적었습니다.",
+      description: "크리에이터가 프로필 페이지에 블록을 쌓아 공개하고, 쿠팡파트너스 수익 링크를 붙여 수익화하는 서비스입니다. Rails 8.1 애플리케이션 하나에 머천트 어드민과 플랫폼 슈퍼어드민, 공개 프로필 렌더링이 함께 들어 있습니다.\n\n2026년 7월부터 PR 345건(머지 310건)을 남겼습니다. 다른 서비스의 페이지를 그대로 옮겨 오는 이사오기, 쿠팡파트너스 수익 링크 변환, 디자인 전용 화면 분리, 결제 모달과 플랜, 인스타그램 DM 자동화까지 담당 범위가 넓었습니다.\n\n작업의 절반 이상은 성능이었습니다. 앱은 서울에 있고 Neon DB는 싱가포르에 있어서 쿼리 한 번에 왕복 75ms가 고정으로 붙는데, 이 값이 어드민 응답 시간의 바닥을 만들고 있었습니다. 리전 이전은 보류하고 왕복 횟수를 줄이는 쪽으로 대응했습니다.\n\n값을 먼저 측정하고, 구간을 나누어 비중이 큰 곳부터 수정한 뒤, 다시 측정하는 순서를 지켰습니다. 아래 수치는 전부 실측한 값이며, 측정하지 못한 항목은 측정하지 못했다고 적었습니다.",
       role: "Backend · 어드민",
       techStack: [
         "Ruby", "Ruby on Rails 8.1", "JavaScript", "Hotwire (Turbo · Stimulus)", "Node.js 22",
@@ -966,18 +981,18 @@ export const portfolioData = {
       category: "회사 프로젝트 · 앤유코퍼레이션",
       title: "블록스 (myblocks)",
       subtitle: "모노레포 전 영역에서 페이지 빌더와 커머스, 정산을 담당했습니다",
-      period: "2026.03 - 현재",
+      period: "2026.03 - 2026.11",
       status: { label: "운영 중", tone: "success" as const },
       summary:
         "링크인바이오 페이지 빌더에서 시작해 커머스와 정산, 메시징까지 이어붙인 서비스입니다. 페이지 빌더를 처음부터 만들었고, 셀러 정산과 지급 자동화까지 맡았습니다.",
       highlights: [
-        "약 5개월 반 동안 모노레포 전 영역에서 커밋 1,389개와 PR 405건(머지 332건)을 남겼습니다.",
+        "2026년 3월부터 11월까지 모노레포 전 영역에서 PR 440건(머지 363건)을 남겼습니다.",
         "페이지 빌더를 처음부터 구현했습니다. 블록 11종과 모바일 미리보기 실시간 동기화가 여기에 포함됩니다.",
         "Step Functions 기반 주문·결제 사가를 통합하고 안정화했습니다.",
         "셀러별 정산 원장을 만들고 토스 지급대행으로 지급을 자동화했습니다."
       ],
       description:
-        "크리에이터가 링크인바이오 페이지를 만들고, 그 페이지에서 바로 상품을 파는 플랫폼입니다. 2026년 3월부터 어드민·클라이언트·슈퍼어드민·공용 패키지·Amplify 백엔드를 오가며 작업했고, 배포 PR을 뺀 집계로 커밋 1,389개와 PR 405건(머지 332건)이 남았습니다.\n\n핵심인 페이지 빌더를 처음부터 만들었습니다. 블록 리스트 편집 화면과 모바일 미리보기를 실시간으로 맞추고, 단일링크부터 상품판매·상품리뷰까지 블록 타입을 하나씩 붙였습니다. 그 위에 장바구니와 주문, 결제, 정산으로 이어지는 판매 흐름 전체와 알림톡과 CRM, 인스타그램 DM 같은 메시징을 추가했습니다.",
+        "크리에이터가 링크인바이오 페이지를 만들고, 그 페이지에서 바로 상품을 파는 플랫폼입니다. 2026년 3월부터 11월까지 어드민·클라이언트·슈퍼어드민·공용 패키지·Amplify 백엔드를 오가며 작업했고, 배포 PR을 뺀 집계로 PR 440건(머지 363건)이 남았습니다.\n\n핵심인 페이지 빌더를 처음부터 만들었습니다. 블록 리스트 편집 화면과 모바일 미리보기를 실시간으로 맞추고, 단일링크부터 상품판매·상품리뷰까지 블록 타입을 하나씩 붙였습니다. 그 위에 장바구니와 주문, 결제, 정산으로 이어지는 판매 흐름 전체와 알림톡과 CRM, 인스타그램 DM 같은 메시징을 추가했습니다.",
       role: "Backend · 모노레포 전 영역",
       techStack: [
         "Next.js", "TypeScript", "DynamoDB", "Step Functions", "Lambda", "SQS + DLQ",

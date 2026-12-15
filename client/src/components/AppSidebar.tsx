@@ -11,6 +11,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { portfolioData } from "@/lib/data";
+import { projectCount } from "@/lib/metrics";
 import {
   Sidebar,
   SidebarContent,
@@ -35,10 +36,10 @@ const NAV = [
 
 export default function AppSidebar() {
   const [location] = useLocation();
-  const { name, title, contact, projects, openSource } = portfolioData;
+  const { name, title, contact, openSource } = portfolioData;
 
   const counts: Record<string, number> = {
-    "/projects": projects.length,
+    "/projects": projectCount,
     "/opensource": openSource.length,
   };
 
