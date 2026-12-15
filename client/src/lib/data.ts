@@ -271,6 +271,32 @@ export const portfolioData = {
     ]
   },
   openSource,
+  workProjects: [
+    {
+      name: "AI 광고 소재 제작 도구",
+      description: "이미지·영상·문구 생성, 포인트 결제, 광고 자료 검색, 성과 조회, SNS 예약 업로드 기능을 개발했습니다."
+    },
+    {
+      name: "강의 결제·정산 플랫폼",
+      description: "할인 쿠폰, 무통장 입금과 엑셀 일괄 등록, 파트너 연동용 주문 조회 API를 개발했습니다."
+    },
+    {
+      name: "사주 생성 및 판매 사이트",
+      description: "AI 결과지 생성, 카카오 로그인, 결제·환불, 가맹점 정산 기능을 개발했습니다."
+    },
+    {
+      name: "알림톡·문자 발송 플랫폼",
+      description: "가입 온보딩, 수신거부 관리, 채널별 발송 화면과 메시지 미리보기를 개발했습니다."
+    },
+    {
+      name: "AI 쇼츠 제작 서비스",
+      description: "포인트 환불과 증빙 엑셀 기능을 개발하고, 영상 다운로드 실패에 재시도를 적용했습니다."
+    },
+    {
+      name: "테스트형 랜딩·리드 수집 서비스",
+      description: "나뉘어 있던 저장소를 Supabase로 통합하고, 세션 만료와 동시 수정 충돌 감지를 구현했습니다."
+    }
+  ],
   miniProjects: [
     {
       name: "Image-Resize",
@@ -947,7 +973,7 @@ export const portfolioData = {
       highlights: [
         "약 5개월 반 동안 모노레포 전 영역에서 커밋 1,389개와 PR 405건(머지 332건)을 남겼습니다.",
         "페이지 빌더를 처음부터 구현했습니다. 블록 11종과 모바일 미리보기 실시간 동기화가 여기에 포함됩니다.",
-        "주문과 결제를 Step Functions 사가로 전환하면서 Lambda 10개와 보상 단계를 분리했습니다.",
+        "Step Functions 기반 주문·결제 사가를 통합하고 안정화했습니다. 취소와 결제가 겹칠 때의 불일치를 막았습니다.",
         "결제 사고 세 종류를 차단했습니다. 알림톡 지연으로 인한 환불, CRM 변수 불일치, 결제 직후 삭제입니다."
       ],
       description:
@@ -1007,7 +1033,7 @@ export const portfolioData = {
         },
         {
           title: "주문·결제 사가",
-          description: "Step Functions 기반 사가로 전환해 Lambda 10개와 보상 단계를 분리했습니다."
+          description: "Step Functions 기반 사가를 통합하고 안정화했습니다. 토스 호출과 오류 정책을 일원화하고, Lambda 10개에 알람과 Sentry를 연결했습니다."
         },
         {
           title: "정산 · 지급대행",
