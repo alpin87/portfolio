@@ -123,6 +123,20 @@ export default function Projects() {
       </div>
 
       <div className="space-y-3">
+        <h3 className="text-muted-foreground text-sm font-medium">그 외 실무 작업</h3>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {portfolioData.workProjects.map(work => (
+            <Card key={work.name}>
+              <CardHeader>
+                <CardTitle className="text-base">{work.name}</CardTitle>
+                <CardDescription className="leading-relaxed">{work.description}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-3">
         <h3 className="text-muted-foreground text-sm font-medium">그 외 작업들</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {portfolioData.miniProjects.map(mini => (
