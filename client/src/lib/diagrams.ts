@@ -214,7 +214,7 @@ const all: Diagram[] = [
         lane: 1,
         stage: 1,
         title: "매출 확정",
-        note: "매일 04:00, 항목별 원장 생성",
+        note: "매일 새벽, 항목별 원장 생성",
         by: "me",
       },
       {
@@ -222,7 +222,7 @@ const all: Diagram[] = [
         lane: 1,
         stage: 2,
         title: "지급 대상 검사",
-        note: "매주 수요일 09:00",
+        note: "매주 한 번",
         by: "me",
         q: [1, 4],
       },
@@ -558,7 +558,7 @@ const all: Diagram[] = [
       },
       {
         ask: "가짜 처리 알림이 오면?",
-        answer: "HMAC 서명과 시각을 확인해 5분이 지난 요청은 거절합니다.",
+        answer: "HMAC 서명과 시각을 확인해 오래된 요청은 거절합니다.",
       },
     ],
   },
