@@ -21,7 +21,7 @@ const TABS = [
   { value: "live", label: "운영 중", rows: projects.filter(p => p.status?.label === "운영 중") },
   {
     value: "wip",
-    label: "개발 중",
+    label: "진행 중",
     rows: projects.filter(p => p.status && p.status.label !== "운영 중"),
   },
   { value: "done", label: "종료", rows: projects.filter(p => !p.status) },

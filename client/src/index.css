@@ -42,6 +42,14 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-success: var(--success);
   --color-merged: var(--merged);
+  --color-diagram-own: var(--diagram-own);
+  --color-diagram-own-soft: var(--diagram-own-soft);
+  --color-diagram-ask: var(--diagram-ask);
+  --color-diagram-ask-foreground: var(--diagram-ask-foreground);
+  --color-diagram-ask-text: var(--diagram-ask-text);
+  --color-diagram-ask-soft: var(--diagram-ask-soft);
+  --color-diagram-store: var(--diagram-store);
+  --color-diagram-store-soft: var(--diagram-store-soft);
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -81,6 +89,16 @@
   /* 유채색은 상태 표시에만 쓴다: 운영 중(초록), 머지됨(GitHub 보라) */
   --success: oklch(0.6 0.13 155);
   --merged: #8250df;
+
+  /* 아키텍처 그림에만 쓰는 세 색: 직접 맡은 것(파랑), 질문(주황), 함께 쓰는 저장소(초록) */
+  --diagram-own: oklch(0.55 0.17 255);
+  --diagram-own-soft: oklch(0.97 0.018 255);
+  --diagram-ask: oklch(0.8 0.14 70);
+  --diagram-ask-foreground: oklch(0.25 0.05 60);
+  --diagram-ask-text: oklch(0.48 0.11 60);
+  --diagram-ask-soft: oklch(0.98 0.018 80);
+  --diagram-store: oklch(0.45 0.09 165);
+  --diagram-store-soft: oklch(0.97 0.02 165);
 
   /* 단색 스텝 스케일: 차트가 UI와 같은 톤을 유지하도록 */
   --chart-1: oklch(0.205 0 0);
@@ -130,6 +148,15 @@
 
   --success: oklch(0.72 0.15 155);
   --merged: #a371f7;
+
+  --diagram-own: oklch(0.7 0.14 255);
+  --diagram-own-soft: oklch(0.29 0.045 255);
+  --diagram-ask: oklch(0.8 0.13 70);
+  --diagram-ask-foreground: oklch(0.22 0.05 60);
+  --diagram-ask-text: oklch(0.84 0.11 75);
+  --diagram-ask-soft: oklch(0.255 0.025 70);
+  --diagram-store: oklch(0.78 0.1 165);
+  --diagram-store-soft: oklch(0.25 0.025 165);
 
   --chart-1: oklch(0.985 0 0);
   --chart-2: oklch(0.84 0 0);
