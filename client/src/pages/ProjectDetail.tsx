@@ -1,7 +1,9 @@
 import { Link, useRoute } from "wouter";
 import { ArrowLeft, CircleDot, ExternalLink, Github } from "lucide-react";
 import { portfolioData } from "@/lib/data";
+import { diagrams } from "@/lib/diagrams";
 import NotFound from "./NotFound";
+import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 import DashboardLayout from "@/components/DashboardLayout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,6 +30,27 @@ export default function ProjectDetail() {
   if (!match || !project || !project.hasDetail) return <NotFound />;
 
   const overviewImage = OVERVIEW_IMAGES[project.id];
+  const diagram = diagrams[project.id];
+  // 기술 선택을 따로 적지 않은 짧은 글은 기능, 구조, 문제 해결 순으로 보여 준다.
+  const short = project.techChoices.length === 0;
+
+  const features = project.features.length > 0 && (
+    <Card>
+      <CardHeader>
+        <CardTitle>{short ? "주요 기능" : "맡은 기능"}</CardTitle>
+      </CardHeader>
+      <CardContent className="grid gap-4 @3xl/main:grid-cols-2">
+        {project.features.map(feature => (
+          <div key={feature.title} className="rounded-lg border p-5">
+            <h4 className="font-medium">{feature.title}</h4>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </CardContent>
+    </Card>
+  );
 
   return (
     <DashboardLayout title={project.title}>
@@ -174,6 +197,19 @@ export default function ProjectDetail() {
           </CardContent>
         </Card>
 
+        {short && features}
+
+        {diagram && (
+          <Card>
+            <CardHeader>
+              <CardTitle>아키텍처</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ArchitectureDiagram diagram={diagram} />
+            </CardContent>
+          </Card>
+        )}
+
         {project.techChoices.length > 0 && (
           <Card>
             <CardHeader>
@@ -196,9 +232,13 @@ export default function ProjectDetail() {
         {project.troubleshooting && project.troubleshooting.length > 0 && (
           <Card>
             <CardHeader>
-              <CardTitle>개선사항 · 트러블슈팅</CardTitle>
+              <CardTitle>
+                {short ? "문제 해결" : "개선사항 · 트러블슈팅"}
+              </CardTitle>
               <CardDescription>
-                문제와 원인, 해결 순으로 정리했습니다.
+                {short
+                  ? "문제와 고른 방법, 결과를 짧게 정리했습니다."
+                  : "문제와 원인, 해결 순으로 정리했습니다."}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -209,9 +249,16 @@ export default function ProjectDetail() {
                     {[
                       { label: "문제", text: item.problem },
                       { label: "원인", text: item.cause },
-                      { label: "해결", text: item.solution },
-                    ].map(line => (
-                      <div key={line.label} className="grid gap-1 sm:grid-cols-[3rem_1fr] sm:gap-4">
+                      {
+                        label: item.outcome ? "고른 방법" : "해결",
+                        text: item.solution,
+                      },
+                      { label: "결과", text: item.outcome },
+                    ].filter(line => line.text).map(line => (
+                      <div
+                        key={line.label}
+                        className={`grid gap-1 sm:gap-4 ${short ? "sm:grid-cols-[4rem_1fr]" : "sm:grid-cols-[3rem_1fr]"}`}
+                      >
                         <dt className="text-muted-foreground font-mono text-xs sm:pt-0.5">
                           {line.label}
                         </dt>
@@ -254,23 +301,7 @@ export default function ProjectDetail() {
           </Card>
         )}
 
-        {project.features.length > 0 && (
-          <Card>
-            <CardHeader>
-              <CardTitle>맡은 기능</CardTitle>
-            </CardHeader>
-            <CardContent className="grid gap-4 @3xl/main:grid-cols-2">
-              {project.features.map(feature => (
-                <div key={feature.title} className="rounded-lg border p-5">
-                  <h4 className="font-medium">{feature.title}</h4>
-                  <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
-                    {feature.description}
-                  </p>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
-        )}
+        {!short && features}
       </div>
     </DashboardLayout>
   );

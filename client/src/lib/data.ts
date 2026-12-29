@@ -1,5 +1,5 @@
 type ResultRow = { label: string; before?: string; after: string; delta?: string; note?: string };
-type Troubleshooting = { title: string; problem: string; cause: string; solution: string; results?: ResultRow[] };
+type Troubleshooting = { title: string; problem: string; cause?: string; solution: string; outcome?: string; results?: ResultRow[] };
 
 type ArticleSection = {
   heading: string;
@@ -298,12 +298,6 @@ export const portfolioData = keepDots({
   openSource,
   workProjects: [
     {
-      name: "AI 광고 소재 제작 플랫폼",
-      area: "AI 콘텐츠 생성 · 포인트 결제 · 광고 검색",
-      description: "광고 이미지와 영상, 문구를 AI로 만드는 기능과 포인트 충전·결제를 개발했습니다. 광고 자료 검색과 성과 조회, SNS 예약 업로드도 구현했습니다.",
-      techStack: ["Next.js", "Supabase", "OpenAI", "fal"]
-    },
-    {
       name: "강의 결제·정산 플랫폼",
       area: "결제 · 쿠폰 · 파트너 연동 API",
       description: "할인 쿠폰과 무통장 입금, 엑셀 일괄 등록을 개발했습니다. 파트너 서버가 수강 권한을 자동으로 줄 수 있도록 주문 조회 API도 만들었습니다.",
@@ -440,6 +434,56 @@ export const portfolioData = keepDots({
     { name: "정보처리기사", issuer: "필기합격", date: "실기 발표 대기중" }
   ],
   projects: [
+    {
+      id: "ai-ad-studio",
+      hasDetail: true,
+      category: "회사 프로젝트",
+      title: "AI 광고 소재 제작 플랫폼",
+      subtitle: "상품 주소로 광고 문구와 이미지, 영상을 만드는 서비스",
+      period: "2026.11 - 현재",
+      status: { label: "운영 중", tone: "success" as const },
+      summary: "광고 이미지와 영상, 문구를 AI로 만드는 기능과 포인트 충전·결제를 개발했습니다. 광고 자료 검색과 성과 조회, SNS 예약 업로드도 구현했습니다.",
+      highlights: [
+        "회원이 쓰는 AI 앱에서 광고를 만들 수 있게 기능 23개를 MCP 도구로 열었습니다.",
+        "카드 결제가 중간에 끊겨도 포인트를 한 번만 주도록 결제사 기록과 맞춥니다.",
+        "광고 문구의 거절 위험을 실제 광고 23,559개로 시험하며 검수 규칙을 다듬었습니다."
+      ],
+      description: "상품 주소를 넣으면 내용을 읽어 광고 문구와 이미지, 영상을 만들어 주는 서비스입니다. 결제와 AI 연결, 업로드를 비롯한 핵심 로직을 직접 설계하고 개발했습니다.",
+      role: "Full-stack · 핵심 로직 전체 개발",
+      techStack: ["Next.js", "React", "TypeScript", "Supabase (PostgreSQL)", "Vercel", "OpenAI", "ElevenLabs", "fal", "MCP · OAuth 2.1", "토스페이먼츠", "FFmpeg"],
+      techChoices: [],
+      features: [
+        { title: "광고 문구와 이미지 제작", description: "상품 페이지의 글과 상세 이미지를 읽어 광고 제목, 사진, 카드뉴스, 상세페이지를 만듭니다." },
+        { title: "영상 제작과 편집", description: "대본과 음성, 장면을 이어 짧은 영상을 만들고 자막과 자료 화면을 입힙니다." },
+        { title: "회원 AI 연결", description: "회원이 쓰는 AI 앱에서 말로 광고를 만들게 합니다. 로그인 승인과 가격 동의를 거칩니다." },
+        { title: "포인트와 카드 결제", description: "작업마다 포인트를 쓰고, 실패하면 돌려줍니다. 카드 충전과 환불도 처리합니다." },
+        { title: "광고 문구 검수", description: "규칙으로 먼저 거르고 애매한 표현만 AI가 확인해, 거절될 만한 곳과 고칠 문장을 알려 줍니다." },
+        { title: "SNS 예약 업로드", description: "만든 영상을 유튜브, 틱톡, 인스타그램에 원하는 시간에 올립니다." },
+        { title: "광고 검색과 성과 조회", description: "모아 둔 광고를 조건별로 찾고, 광고 소재별 성과를 비교합니다." }
+      ],
+      troubleshooting: [
+        {
+          title: "결제가 끊겨도 포인트는 한 번만",
+          problem: "카드 승인 도중 창이 닫히면 결제는 됐는데 포인트가 들어오지 않거나, 다시 시도하다 두 번 들어올 수 있었습니다.",
+          solution: "화면과 웹훅이 각자 처리하지 않고, 결제사 기록에 맞추는 DB 함수 하나를 함께 부르게 했습니다. 끝나지 않은 주문은 1분마다 다시 확인합니다.",
+          outcome: "로컬 시험에서 같은 결제를 동시에 승인해도 한 번만 반영됐습니다."
+        },
+        {
+          title: "서버에서 크롬이 계속 꺼지던 문제",
+          problem: "상품 페이지를 여는 헤드리스 크롬이 동시에 켜질 때 실패했고, 몇 번 성공한 뒤에도 다시 멈췄습니다.",
+          solution: "실행 파일의 압축을 서버마다 한 번만 풀어 함께 쓰게 했습니다. 이어서 로그를 남겨 임시 공간을 채우던 오류 파일을 찾아, 크롬을 켜기 전에 지웠습니다.",
+          outcome: "동시 실행 충돌과 임시 공간 부족, 두 원인을 나눠 없앴습니다."
+        },
+        {
+          title: "멀쩡한 광고를 너무 많이 잡던 검수",
+          problem: "첫 검수 규칙은 문제없는 광고까지 거절 위험으로 표시했습니다.",
+          solution: "규칙을 고칠 때마다 모아 둔 실제 광고 23,559개에 다시 돌려, 잘못 잡은 표현을 골라냈습니다.",
+          outcome: "거절 위험 표시가 약 5%에서 0.4%로 줄었습니다. 실제로 거절된 광고 22개 중 잡아내는 수는 4개로 같아, 놓치는 광고를 줄이는 일은 남아 있습니다."
+        }
+      ] as Troubleshooting[],
+      links: {},
+      image: ""
+    },
     {
       id: "feelter",
       hasDetail: true,
@@ -905,6 +949,98 @@ export const portfolioData = keepDots({
       ] as Troubleshooting[],
       links: { site: "tempick.biz" },
       image: "/images/project-tempick.png"
+    },
+    {
+      id: "ai-video-maker",
+      hasDetail: true,
+      category: "개인 프로젝트",
+      title: "AI 세로 영상 제작 도구",
+      subtitle: "참고 영상과 주제로 대본부터 완성본까지 만드는 맥용 도구",
+      period: "2026.12 - 현재",
+      status: { label: "진행 중", tone: "accent" as const },
+      summary: "참고 영상의 구성을 분석해 새 주제의 대본, 이미지, 음성, 장면 영상, 자막을 만들고 한 편으로 합치는 도구입니다. 기획부터 구현까지 혼자 맡고 있습니다.",
+      highlights: [
+        "대본을 한 번 승인하면 이미지부터 완성본까지 이어서 만듭니다.",
+        "비용이 드는 작업을 요청하기 전에 기록해, 중간에 꺼져도 같은 장면을 두 번 만들지 않습니다.",
+        "앞뒤 장면의 작업을 겹쳐 장면 사이 시간을 약 82초에서 42초로 줄였습니다."
+      ],
+      description: "참고 영상 링크와 주제를 주면, 구성을 분석해 세로 영상 한 편을 만드는 개인 도구입니다. 채팅에서 쓰는 명령과 맥 앱이 같은 코드를 쓰며, 기획부터 구현까지 혼자 맡아 진행 중입니다.",
+      role: "기획 · 개발 전체",
+      techStack: ["Node.js", "JavaScript", "Swift", "FFmpeg", "Whisper", "Claude", "Gemini", "Codex", "ElevenLabs", "외부 영상 생성 서비스 연동"],
+      techChoices: [],
+      features: [
+        { title: "참고 영상 분석", description: "컷과 대사, 장면의 움직임을 읽어 이야기 구성과 화풍을 정리합니다." },
+        { title: "대본 작성과 검수", description: "주제에 맞게 대본을 쓰고, 근거 없는 말과 사람이 할 수 없는 동작을 찾아냅니다." },
+        { title: "이미지와 음성 제작", description: "첫 장면을 본보기로 인물과 화풍을 맞추고, 음성 길이에 맞춰 장면 길이를 정합니다." },
+        { title: "장면 영상 제작", description: "외부 영상 생성 서비스를 연동해 이미지를 움직이는 영상으로 만듭니다. 문제가 반복되면 멈추고 사람에게 알립니다." },
+        { title: "필요한 장면만 다시 만들기", description: "그림이나 움직임이 바뀐 장면만 새로 만들고, 나머지는 이미 만든 파일을 씁니다." },
+        { title: "자막과 완성본 검사", description: "말한 시각에 자막을 맞춰 합친 뒤 길이, 소리 크기, 장면 순서를 확인합니다." }
+      ],
+      troubleshooting: [
+        {
+          title: "장면마다 기다리던 시간",
+          problem: "한 장면을 만들고 내려받은 뒤에야 다음 장면을 준비해, 장면 사이가 약 82초였습니다.",
+          solution: "한 장면이 만들어지는 동안 앞 장면을 내려받고 다음 장면을 준비하게 했습니다. 생성은 한 번에 하나만 합니다.",
+          outcome: "장면 사이가 약 42초로 줄었습니다. 6장면 영상은 대본 승인 뒤 8분 17초 만에 끝났습니다(1회 측정)."
+        },
+        {
+          title: "중간에 꺼지면 비용이 두 번 드는 문제",
+          problem: "생성을 요청한 직후 프로그램이 꺼지면, 다시 실행할 때 같은 장면을 또 만들 수 있었습니다.",
+          solution: "요청하기 전에 장면과 비용을 파일에 기록합니다. 다시 시작하면 이미 만들어진 영상부터 찾습니다.",
+          outcome: "요청하는 순간 꺼지는 상황을 자동 시험에 넣어, 중복 없이 이어 가는 것을 확인했습니다."
+        },
+        {
+          title: "참고 영상 분석이 느린 문제",
+          problem: "영상을 통째로 AI에 넘기는 분석이 한 편에 260.5초 걸렸습니다.",
+          solution: "컷과 대사는 맥에서 먼저 뽑고, AI에는 고른 장면 사진과 대사만 넘겼습니다. 한 번 분석한 영상은 결과를 보관해 다시 씁니다.",
+          outcome: "첫 분석이 83.6초로 줄었습니다. 이후 장면의 움직임까지 읽게 하면서, 맥이 바쁠 때는 135.8초가 걸렸습니다."
+        }
+      ] as Troubleshooting[],
+      links: {},
+      image: ""
+    },
+    {
+      id: "lecture-streaming",
+      hasDetail: true,
+      category: "회사 프로젝트",
+      title: "온라인 강의 영상 스트리밍",
+      subtitle: "공유 링크로 보던 강의 영상을 자체 스트리밍으로 옮긴 작업",
+      period: "2026.12",
+      status: { label: "운영 중", tone: "success" as const },
+      summary: "강의 영상의 업로드부터 변환, 암호화, 재생, 진도 기록까지 직접 만들어 회차 122개를 옮겼습니다.",
+      highlights: [
+        "규격에 맞는 영상은 다시 압축하지 않고, 나머지는 여러 작업기로 나눠 변환합니다.",
+        "재생 중에도 15분마다 수강 권한을 확인합니다.",
+        "회차 122개에 연결된 영상 45개를 새 방식으로 옮겼습니다."
+      ],
+      description: "드라이브 공유 링크로 보여 주던 강의 영상을 자체 스트리밍으로 바꾼 작업입니다. 수강생이 원본 파일을 바로 내려받지 못하게 하고, 관리자가 영상을 올리면 변환과 암호화가 자동으로 끝나게 했습니다.",
+      role: "업로드 · 변환 · 재생 전체",
+      techStack: ["PHP", "MySQL", "Python", "AWS Lambda", "S3", "EventBridge", "SQS", "DynamoDB", "Shaka Packager · Player", "Cloudflare R2"],
+      techChoices: [],
+      features: [
+        { title: "영상 올리기", description: "4GB까지 조각으로 나눠 올리고, 끊기면 올라간 곳부터 이어 갑니다." },
+        { title: "자동 변환과 암호화", description: "영상을 검사해 필요한 것만 변환하고, 10초 단위의 암호화된 조각으로 저장합니다." },
+        { title: "수강 권한 확인", description: "수강 중인 사람만 재생할 수 있고, 보는 동안에도 권한을 다시 확인합니다." },
+        { title: "재생과 진도 기록", description: "브라우저에 맞는 방식으로 재생하고, 실제로 본 시간과 구간을 기록합니다." },
+        { title: "관리자 화면", description: "영상의 처리 상태를 보고 강의 회차에 연결합니다." },
+        { title: "기존 영상 옮기기", description: "연결할 회차를 미리 확인한 뒤 한꺼번에 바꾸고, 문제가 생기면 되돌릴 수 있습니다." }
+      ],
+      troubleshooting: [
+        {
+          title: "긴 강의 영상의 변환 시간",
+          problem: "긴 영상을 모두 다시 압축하면 오래 걸리고 화질도 떨어질 수 있었습니다.",
+          solution: "먼저 영상을 검사해 규격에 맞으면 압축을 건너뜁니다. 맞지 않는 영상은 약 10초 조각으로 나눠 최대 100개까지 동시에 변환합니다.",
+          outcome: "영상 45개, 29.9시간 분량을 처리해 회차 122개에 연결했습니다."
+        },
+        {
+          title: "수강이 끝난 뒤에도 보이는 문제",
+          problem: "페이지를 열 때만 권한을 확인하면, 창을 켜 둔 사람은 수강 기한이 지나도 계속 볼 수 있습니다.",
+          solution: "재생 중 15분마다 권한을 다시 확인하고, 영상 조각은 30초만 쓸 수 있는 주소로 내줍니다.",
+          outcome: "권한이 사라지면 최대 15분 안에 재생이 멈춥니다. 상용 DRM은 아니어서 화면 녹화까지 막지는 못합니다."
+        }
+      ] as Troubleshooting[],
+      links: {},
+      image: ""
     },
     {
       id: "dongyang-forest",
