@@ -24,7 +24,7 @@ type View = "reduction" | "multiple";
 const VIEWS: Record<View, { label: string; description: string; data: Metric[] }> = {
   reduction: {
     label: "감소율",
-    description: "응답 시간과 쿼리 수, 요청 수가 줄어든 비율입니다.",
+    description: "응답 시간과 처리 시간이 줄어든 비율입니다.",
     data: reductionMetrics,
   },
   multiple: {
